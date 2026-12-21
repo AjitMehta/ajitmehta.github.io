@@ -5,133 +5,168 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research – Ajit Kumar Mehta</title>
 
-  <!-- Fonts (optional; keep if your other pages use it) -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Research-page-only styling (safe to keep here or move into styles.css) -->
   <style>
+
+    /* Two-column layout */
+
+    .research-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(15rem, 3fr);
+      column-gap: clamp(1.75rem, 4vw, 3.25rem);
+      align-items: start;
+    }
+
+    .research-layout > * {
+      min-width: 0;
+    }
+
+    /* Research section */
+
     .hero {
       padding: 2.2rem 0 1.2rem;
     }
+
     .hero h2 {
       margin: 0;
       font-size: 1.75rem;
       letter-spacing: -0.02em;
     }
+
     .hero p.lead {
       margin: 0.75rem 0 0;
       line-height: 1.65;
       max-width: 70ch;
     }
 
-    .pillbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.1rem;
+    /* Research group section */
+
+    .research-group {
+      padding: 2.2rem 0 1.2rem;
     }
-    .pill {
-      display: inline-flex;
+
+    .research-group h2 {
+      margin: 0 0 1.35rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .research-group .member-category {
+      margin: 0;
+      padding: 0;
+    }
+
+    .research-group .member-category + .member-category {
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(0,0,0,0.10);
+    }
+
+    .research-group .member-category h3 {
+      margin: 0 0 0.8rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    /* Individual group members */
+
+    .research-group .group-member {
+      display: flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.65rem;
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 999px;
-      font-size: 0.92rem;
-      background: rgba(0,0,0,0.02);
-    }
-    .pill .dot {
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 999px;
-      background: #4169E1; /* RoyalBlue, matches your theme */
-      opacity: 0.9;
+      gap: 0.85rem;
+      margin: 0;
     }
 
-    .grid {
+    .research-group .group-member + .group-member {
+      margin-top: 0.95rem;
+    }
+
+    /* Member photographs and placeholders */
+
+    .research-group .member-photo {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-      margin-top: 1.3rem;
-    }
-    .card {
-      grid-column: span 6;
-      padding: 1.1rem 1.1rem;
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 16px;
-      background: rgba(255,255,255,0.7);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
-    }
-    .card h3 {
-      margin: 0 0 0.55rem;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-    }
-    .card p {
-      margin: 0.4rem 0 0;
-      line-height: 1.65;
-    }
-    .card ul {
-      margin: 0.6rem 0 0;
-      padding-left: 1.1rem;
-      line-height: 1.65;
+      place-items: center;
+      flex: 0 0 76px;
+      width: 76px;
+      height: 76px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.045);
+      border: 1px solid rgba(0,0,0,0.06);
+      color: #717680;
+      font-size: 0.75rem;
+      font-weight: 500;
+      box-sizing: border-box;
     }
 
-    .section-title {
-      margin-top: 2.0rem;
-      margin-bottom: 0.8rem;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
+    .research-group .member-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center;
+      border-radius: inherit;
     }
-    .section-title h2 {
-      margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: -0.01em;
+
+    .research-group .member-photo img[hidden] {
+      display: none !important;
     }
-    .section-title .sub {
+
+    /* Member names and positions */
+
+    .research-group .member-info {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .research-group .member-name {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 1rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .research-group .member-role {
+      margin: 0.2rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.4;
       opacity: 0.75;
     }
 
-    .feature {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 1rem;
-      padding: 1.1rem;
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 16px;
-      background: rgba(0,0,0,0.02);
-    }
-    .feature h3 { margin: 0 0 0.55rem; font-size: 1.1rem; }
-    .feature p { margin: 0.45rem 0 0; line-height: 1.7; }
-    .feature ul { margin: 0.65rem 0 0; padding-left: 1.15rem; line-height: 1.7; }
-    .feature .aside {
-      border-left: 1px solid rgba(0,0,0,0.08);
-      padding-left: 1rem;
-      opacity: 0.95;
+    .research-group .member-name a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .cta {
-      margin-top: 1.5rem;
-      padding: 1.1rem 1.1rem;
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 16px;
-      background: rgba(65,105,225,0.06);
+    .research-group .member-name a:hover,
+    .research-group .member-name a:focus-visible {
+      color: #4169E1;
+      text-decoration: underline;
     }
-    .cta h3 { margin: 0 0 0.45rem; }
-    .cta p { margin: 0.35rem 0 0; line-height: 1.7; }
-    .cta a { font-weight: 600; }
 
-    @media (max-width: 900px) {
-      .card { grid-column: span 12; }
-      .feature { grid-template-columns: 1fr; }
-      .feature .aside { border-left: none; padding-left: 0; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 0.9rem; }
+    /* Responsive layout for mobile devices */
+
+    @media (max-width: 760px) {
+
+      .research-layout {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1rem;
+      }
+
+      .research-group {
+        padding-top: 1.5rem;
+      }
+
     }
+
   </style>
 </head>
 
@@ -139,6 +174,7 @@
 
   <header>
     <h1>Ajit Kumar Mehta</h1>
+
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -153,41 +189,176 @@
 
   <main class="container">
 
-<!-- HERO -->
-<section class="hero">
-  <h2>Research</h2>
-      
-    <p class="lead">
-  My research interests span a variety of topics in gravitational-wave astronomy. 
-  A significant part of my past research has focused on developing end-to-end, robust pipelines for 
-  gravitational-wave data analysis, ranging from waveform modeling and searches
-  in real detector noise to population inference and precision tests of General Relativity. 
-  With upcoming observing runs of the LIGO–Virgo–KAGRA network (and, in the coming years, LIGO–India) expected 
-  to deliver a rapidly growing volume of data, it is extremely important to develop analysis
-  methods that are both computationally efficient and robust to instrumental and modeling systematics.
-</p>
-      
-<p class="lead">
-  My current research interests include the following broad topics:
-</p>
+    <div class="research-layout">
 
-<ul class="lead" style="margin-top: 0.5rem; padding-left: 1.2rem; line-height: 1.7;">
-  <li><span class="highlight">Gravitational-wave astrophysics and cosmology</span></li>
-  <li><span class="highlight">Data analysis challenges in current and next-generation detectors</span></li>
-  <li><span class="highlight">Multimessenger astrophysics</span></li>
-  <li><span class="highlight">Gravitational waveform modeling</span></li>
-  <li><span class="highlight">Gravitational lensing of gravitational waves</span></li>
-  <li><span class="highlight">Tests of gravity with gravitational-wave observations</span></li>
-</ul>
+      <!-- ================================= -->
+      <!-- LEFT COLUMN: RESEARCH             -->
+      <!-- ================================= -->
 
-<p class="lead">
-  You can visit the <a href="publications.html">Publications</a> page for a more detailed overview of my work.
-  If you are interested in joining me in furthering our understanding of the universe’s most compact objects,
-  please feel free to <a href="contact.html">get in touch</a>.
-</p>
+      <section class="hero" aria-labelledby="research-heading">
+
+        <h2 id="research-heading">Research</h2>
+
+        <p class="lead">
+          My research interests span a variety of topics in gravitational-wave astronomy.
+          A significant part of my past research has focused on developing end-to-end, robust pipelines for
+          gravitational-wave data analysis, ranging from waveform modeling and searches
+          in real detector noise to population inference and precision tests of General Relativity.
+          With upcoming observing runs of the LIGO–Virgo–KAGRA network (and, in the coming years, LIGO–India) expected
+          to deliver a rapidly growing volume of data, it is extremely important to develop analysis
+          methods that are both computationally efficient and robust to instrumental and modeling systematics.
+        </p>
+
+        <p class="lead">
+          My current research interests include the following broad topics:
+        </p>
+
+        <ul class="lead" style="margin-top: 0.5rem; padding-left: 1.2rem; line-height: 1.7;">
+
+          <li>
+            <span class="highlight">Gravitational-wave astrophysics and cosmology</span>
+          </li>
+
+          <li>
+            <span class="highlight">Data analysis challenges in current and next-generation detectors</span>
+          </li>
+
+          <li>
+            <span class="highlight">Multimessenger astrophysics</span>
+          </li>
+
+          <li>
+            <span class="highlight">Gravitational waveform modeling</span>
+          </li>
+
+          <li>
+            <span class="highlight">Gravitational lensing of gravitational waves</span>
+          </li>
+
+          <li>
+            <span class="highlight">Tests of gravity with gravitational-wave observations</span>
+          </li>
+
+        </ul>
+
+        <p class="lead">
+          You can visit the <a href="publications.html">Publications</a> page for a more detailed overview of my work.
+          If you are interested in joining me in furthering our understanding of the universe’s most compact objects,
+          please feel free to <a href="contact.html">get in touch</a>.
+        </p>
+
+      </section>
 
 
-    </section>
+      <!-- ================================= -->
+      <!-- RIGHT COLUMN: RESEARCH GROUP       -->
+      <!-- ================================= -->
+
+      <aside class="research-group" aria-labelledby="group-heading">
+
+        <h2 id="group-heading">Research Group</h2>
+
+
+        <!-- PRINCIPAL INVESTIGATOR -->
+
+        <section class="member-category">
+
+          <h3>Principal Investigator</h3>
+
+          <article class="group-member">
+
+            <div class="member-photo" aria-hidden="true">
+              <span>Photo</span>
+              <img src="images/ajit-mehta.jpg"
+                   alt=""
+                   onerror="this.hidden = true;" />
+            </div>
+
+            <div class="member-info">
+              <p class="member-name">Ajit Kumar Mehta</p>
+              <p class="member-role">Assistant Professor</p>
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- POSTDOCTORAL RESEARCHERS -->
+
+        <section class="member-category">
+
+          <h3>Postdoctoral Researchers</h3>
+
+          <!-- Ankur -->
+
+          <article class="group-member">
+
+            <div class="member-photo" aria-hidden="true">
+              <span>Photo</span>
+              <img src="images/ankur-barsode.jpg"
+                   alt=""
+                   onerror="this.hidden = true;" />
+            </div>
+
+            <div class="member-info">
+              <p class="member-name">Ankur Barsode</p>
+              <p class="member-role">Postdoctoral Fellow</p>
+            </div>
+
+          </article>
+
+
+          <!-- Praveer -->
+
+          <article class="group-member">
+
+            <div class="member-photo" aria-hidden="true">
+              <span>Photo</span>
+              <img src="images/praveer.jpg"
+                   alt=""
+                   onerror="this.hidden = true;" />
+            </div>
+
+            <div class="member-info">
+              <p class="member-name">Praveer</p>
+              <p class="member-role">Postdoctoral Fellow</p>
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- PHD STUDENTS -->
+
+        <section class="member-category">
+
+          <h3>PhD Students</h3>
+
+          <!-- Aadesh -->
+
+          <article class="group-member">
+
+            <div class="member-photo" aria-hidden="true">
+              <span>Photo</span>
+              <img src="images/aadesh.jpg"
+                   alt=""
+                   onerror="this.hidden = true;" />
+            </div>
+
+            <div class="member-info">
+              <p class="member-name">Aadesh</p>
+              <p class="member-role">PhD Student</p>
+            </div>
+
+          </article>
+
+        </section>
+
+      </aside>
+
+    </div>
 
   </main>
 
